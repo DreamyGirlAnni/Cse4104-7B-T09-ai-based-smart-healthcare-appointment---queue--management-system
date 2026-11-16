@@ -1,39 +1,85 @@
-# Project Tittle: AI-Based Smart Healthcare Appointment and Queue Management System
+# AI-Based Smart Healthcare Appointment and Queue Management System
 
-# Team Information:
+## Team Information
 
-- Team Name: CSE4104-7B-T09
-- Section: 7B
-  
-- Team Members:
-1. Nazat Sultana Misu (Team Leader)
-   ID: 11230321306
-2. Tasnia Zaman Anni (Member)
-   ID: 11230321308
-3. Khan Navid Zarif (Member)
-   ID: 11230321402
+| Nazat Sultana Misu | 11230321306 | Frontend Developer |
+| Tasnia Zaman Anni | 11230321308 | AI Integration and Database Developer |
+| Khan Navid Zarif | 11230321402 | Backend Developer |
 
-# Project Description
+## Project Description
 
-An AI-assisted healthcare appointment and
-queue management platform that helps patients
-find relevant medical specialties, book doctor
-appointments, and track their queue progress.
+The AI-Based Smart Healthcare Appointment and Queue Management System is a web-based platform designed to simplify hospital appointment booking and reduce patient waiting time.
 
-# Proposed Features
+Patients can explore doctors, receive AI-based medical specialty suggestions based on their symptoms, book appointments, and track their queue position and estimated waiting time.
 
-- AI-based symptom-to-specialty suggestions
-- Doctor directory and search
-- Appointment booking
-- Digital queue token generation
-- Queue position and waiting-time estimation
-- Doctor dashboard
-- Admin dashboard
+The system also provides doctors and administrators with tools to manage appointments, schedules, and queue information.
 
-# Technology Stack
+## Objectives
 
-- Frontend: Next.js, React, Tailwind CSS
-- Backend: Node.js, Express.js
-- Database: PostgreSQL, Supabase
-- AI: Google Gemini API
-- Deployment: Vercel, Render
+- Simplify the hospital appointment booking process.
+- Help patients identify relevant medical specialties using AI-based suggestions.
+- Reduce unnecessary waiting and overcrowding.
+- Provide digital appointment and queue management.
+- Improve communication between patients, doctors, and hospital administrators.
+
+## Key Features
+
+### Patient Features
+- User registration and login.
+- Patient profile management.
+- Symptom-based AI specialty suggestions.
+- Browse doctors and their available schedules.
+- Book and cancel appointments.
+- View appointment history.
+- Track queue token, position, and estimated waiting time.
+
+### Doctor Features
+- Doctor login.
+- View assigned appointments.
+- Update appointment and queue status.
+
+### Administrator Features
+- Manage patient and doctor accounts.
+- Manage doctor profiles and specialties.
+- Manage doctor schedules and availability.
+- Manage appointments and queue records.
+
+### AI Features
+- Analyze patient-provided symptoms to suggest relevant medical specialties.
+- Provide informational suggestions, not medical diagnoses or prescriptions.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | Next.js / React |
+| Styling | Tailwind CSS |
+| Backend | Node.js and Express.js |
+| Database | PostgreSQL / Supabase |
+| AI Integration | Google Gemini API |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
+| Version Control | Git and GitHub |
+
+## Repository Structure
+
+```text
+AI-Smart-Healthcare-Appointment-System/
+│
+├── frontend/
+│   └── README.md
+│
+├── backend/
+│   └── README.md
+│
+├── database/
+│   └── README.md
+│
+├── docs/
+│   ├── Proposal.docx
+│   ├── SRS.docx
+│   ├── UseCaseDiagram.docx
+│   └── ERDiagram.docx
+│
+├── README.md
+└── .gitignore
