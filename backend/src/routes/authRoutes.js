@@ -1,7 +1,8 @@
 const router = require('express').Router();
-const { register } = require('../controllers/authController');
-const { registerRules, validate } = require('../validators/authValidator');
+const { register, login } = require('../controllers/authController');
+const { registerRules, loginRules, validate } = require('../validators/authValidator');
 
 router.post('/register', registerRules, validate, register);
+router.post('/login', loginRules, validate, login);
 
 module.exports = router;

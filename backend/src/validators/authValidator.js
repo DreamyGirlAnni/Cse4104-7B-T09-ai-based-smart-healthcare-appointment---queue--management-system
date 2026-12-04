@@ -16,3 +16,8 @@ exports.validate = (req, res, next) => {
   }
   next();
 };
+
+exports.loginRules = [
+  body('email').trim().isEmail().withMessage('Valid email is required'),
+  body('password').isString().notEmpty().withMessage('Password is required'),
+];
