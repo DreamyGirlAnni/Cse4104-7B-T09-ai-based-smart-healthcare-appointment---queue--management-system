@@ -18,6 +18,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/profile', require('./routes/profileRoutes'));
 
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 
