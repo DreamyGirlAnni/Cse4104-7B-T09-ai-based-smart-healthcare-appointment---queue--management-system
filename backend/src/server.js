@@ -17,5 +17,17 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
+app.use('/api/auth', require('./routes/authRoutes'));
+
+app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
+
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ message: 'Invalid JSON' });
+  }
+  console.error(err.message);
+  res.status(500).json({ message: 'Something went wrong' });
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
