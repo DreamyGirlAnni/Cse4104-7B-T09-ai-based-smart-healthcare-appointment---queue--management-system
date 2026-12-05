@@ -97,3 +97,5 @@ CREATE TABLE ai_predictions (
   predicted_wait_minutes INT NOT NULL,
   prediction_time TIMESTAMP NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE users ADD COLUMN token_version INT NOT NULL DEFAULT 0;

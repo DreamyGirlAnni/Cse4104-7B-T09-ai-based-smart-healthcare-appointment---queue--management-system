@@ -1,4 +1,5 @@
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 const pool = require('../config/db');
 
 exports.register = async (req, res, next) => {
@@ -22,8 +23,6 @@ exports.register = async (req, res, next) => {
   }
 };
 
-const jwt = require('jsonwebtoken');
-
 exports.login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -36,7 +35,7 @@ exports.login = async (req, res, next) => {
     }
 
     const token = jwt.sign(
-      { user_id: user.user_id, role: user.role },
+      { user_id: user.user_id, role: user.role, token_version: user.token_version },
       process.env.JWT_SECRET,
       { expiresIn: '1d' }
     );
@@ -46,6 +45,15 @@ exports.login = async (req, res, next) => {
       token,
       user: { user_id: user.user_id, name: user.name, email: user.email, role: user.role },
     });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.logout = async (req, res, next) => {
+  try {
+    await pool.query('UPDATE users SET token_version = token_version + 1 WHERE user_id = $1', [req.user.user_id]);
+    res.json({ message: 'Logout successful' });
   } catch (err) {
     next(err);
   }
